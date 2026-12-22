@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - My Cart</title>
+
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">Shop<span>Ease</span></h1>
+
+            <a href="index.html" class="home-btn">
+                Home
+            </a>
+        </nav>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+
+        <h1>My Shopping Cart 🛒</h1>
+
+        <div class="cart-item">
+
+            <div>
+                <h2 id="name">Your cart is empty!</h2>
+                <p id="price"></p>
+            </div>
+
+        </div>
+
+        <div class="total">
+            Total: <span id="total-price">$0.00</span>
+        </div>
+
+        <div class="cart-buttons">
+
+            <a href="index.html">
+                Continue Shopping
+            </a>
+
+            <button onclick="alert('Thank you for shopping with ShopEase!')">
+                Checkout
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>ShopEase</h2>
+        <p>Your Favorite Online Shopping Destination</p>
+
+        <p class="copyright">
+            © 2026 ShopEase. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        let name = localStorage.getItem("productName");
+        let price = localStorage.getItem("productPrice");
+
+        document.getElementById("name").innerText =
+            name || "Your cart is empty!";
+
+        document.getElementById("price").innerText =
+            price ? "Price: $" + price : "";
+
+        document.getElementById("total-price").innerText =
+            price ? "$" + Number(price).toFixed(2) : "$0.00";
+
+    </script>
+
+</body>
+</html>

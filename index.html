@@ -22,9 +22,9 @@
             </ul>
 
             <div class="nav-buttons">
-    <a href="login.html" class="login">Login</a>
-    <a href="#" class="cart">Cart 🛒</a>
-</div>
+                <a href="login.html" class="login">Login</a>
+                <a href="cart.html" class="cart">Cart 🛒</a>
+            </div>
         </nav>
     </header>
 
@@ -35,6 +35,7 @@
             <p>Shop the latest trends and enjoy amazing discounts.</p>
             <a href="#products" class="btn">Shop Now</a>
         </div>
+
         <div class="hero-image">
             <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800" alt="Shopping store">
         </div>
@@ -45,6 +46,7 @@
         <h2 class="section-title">Shop By Categories</h2>
 
         <div class="category-container">
+
             <div class="category-card">
                 <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Shoes">
                 <h3>Shoes</h3>
@@ -64,6 +66,7 @@
                 <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
                 <h3>Electronics</h3>
             </div>
+
         </div>
     </section>
 
@@ -77,28 +80,40 @@
                 <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Red Shoes">
                 <h3>Premium Sneakers</h3>
                 <p class="price">$49.99</p>
-                <button>Add To Cart</button>
+
+                <button onclick="addToCart('Premium Sneakers', 49.99)">
+                    Add To Cart
+                </button>
             </div>
 
             <div class="product-card">
                 <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
                 <h3>Luxury Watch</h3>
                 <p class="price">$79.99</p>
-                <button>Add To Cart</button>
+
+                <button onclick="addToCart('Luxury Watch', 79.99)">
+                    Add To Cart
+                </button>
             </div>
 
             <div class="product-card">
                 <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
                 <h3>Wireless Headphones</h3>
                 <p class="price">$39.99</p>
-                <button>Add To Cart</button>
+
+                <button onclick="addToCart('Wireless Headphones', 39.99)">
+                    Add To Cart
+                </button>
             </div>
 
             <div class="product-card">
                 <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T-Shirt">
                 <h3>Casual T-Shirt</h3>
                 <p class="price">$24.99</p>
-                <button>Add To Cart</button>
+
+                <button onclick="addToCart('Casual T-Shirt', 24.99)">
+                    Add To Cart
+                </button>
             </div>
 
         </div>
@@ -114,9 +129,11 @@
     <!-- About -->
     <section class="about" id="about">
         <h2>Why Choose ShopEase?</h2>
-        <p>We provide quality products, affordable prices and a
-        smooth shopping experience. Shop your favorite products
-        anytime, anywhere!</p>
+        <p>
+            We provide quality products, affordable prices and a
+            smooth shopping experience. Shop your favorite products
+            anytime, anywhere!
+        </p>
     </section>
 
     <!-- Newsletter -->
@@ -145,6 +162,18 @@
             © 2026 ShopEase. All Rights Reserved.
         </p>
     </footer>
+
+    <!-- Add To Cart JavaScript -->
+    <script>
+        function addToCart(name, price) {
+
+            localStorage.setItem("productName", name);
+            localStorage.setItem("productPrice", price);
+
+            window.location.href = "cart.html";
+
+        }
+    </script>
 
 </body>
 </html>
